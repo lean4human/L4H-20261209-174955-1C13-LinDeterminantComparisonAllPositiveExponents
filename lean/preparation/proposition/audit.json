@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n=1 和奇异矩阵在量词内。n=0 及 p=0 由对应的严格正性条件排除。",
+      "clause": "matrix-and-exponent-quantifiers",
+      "conclusion": "这些量词和假设约束整条行列式比较。含 AB 的一侧是较大或相等的一侧。",
+      "definitions": "Fin n 为两个矩阵提供相同的有限行列指标，标量域为复数。p 的标量域为实数。",
+      "dependencies": "矩阵和半正定谓词来自 Mathlib，使用 ComplexOrder 和 MatrixOrder 的作用域。",
+      "hypotheses": "A 和 B 分别具有 PosSemidef 假设，n 与 p 分别有严格正性条件。原文允许奇异矩阵。",
+      "nonvacuity": "所有正阶数均可取 A=B=0，再取任意 p>0。两个零矩阵满足半正定假设。",
+      "quantifiers": "原文对任意共同正阶数和任意半正定矩阵对提问。Lean 对每对合格矩阵量化每个正实指数。",
+      "scope_and_credit": "Lin 第五页末与第六页开头确立矩阵范围及正实指数。原文在同一范围内给出 p=1 与 p=2 特例。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零和奇异 Gram 矩阵同样具有唯一半正定平方根，因此该定义覆盖奇异输入。",
+      "clause": "matrix-absolute-value",
+      "conclusion": "两个矩阵乘积的绝对值使用同一构造，各自作为后续取谱幂的输入。",
+      "definitions": "先取共轭转置 Xᴴ 再乘 X，得到半正定 Gram 矩阵。CFC.sqrt 给出其唯一半正定平方根。",
+      "dependencies": "定义使用 Mathlib 的矩阵共轭转置、矩阵乘法及连续函数演算的半正定平方根。",
+      "hypotheses": "X 只须为相应阶数的复方阵。XᴴX 的半正定性由 Gram 构造保证，无需新的假设。",
+      "nonvacuity": "X=0 时矩阵绝对值为零，X 为单位矩阵时矩阵绝对值仍为单位矩阵。",
+      "quantifiers": "绝对值定义接受任意复方阵。比较式将 X 分别实例化为 AB 和 BA，两个乘积可不为 Hermitian。",
+      "scope_and_credit": "Lin 原文第一节第一页第 39 至 40 行定义矩阵绝对值，指定共轭转置在 X 的左侧。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇异矩阵的谱可以含零。正指数下实幂在零处取零，题面和目标都容纳该边界。",
+      "clause": "positive-real-spectral-power",
+      "conclusion": "absPow X p 表示题面的 |X|^p，其结果分别进入 AB 和 BA 所对应的行列式。",
+      "definitions": "cfc 对平方根的非负谱应用实标量幂函数。每个谱值 t 替换为 t 的 p 次幂。",
+      "dependencies": "使用 Mathlib 的实数幂、连续函数演算和矩阵半正定平方根表达实谱幂。",
+      "hypotheses": "严格正指数给出在非负谱上连续的实幂函数，半正定平方根只具有非负实谱值。",
+      "nonvacuity": "单位矩阵的所有谱值为一，任意正指数都给出同一单位矩阵，提供可直接检查的实例。",
+      "quantifiers": "给每个合格实例选择同一个正实指数 p，对两个绝对值的每个非负谱值应用该指数。",
+      "scope_and_credit": "Lin 第六页的未编号问题给出正实指数。冻结稿以谱函数演算明示这一记号的含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任一和矩阵可能有零特征值，行列式可为零。实部在该边界仍等于原行列式值。",
+      "clause": "real-nonnegative-determinants",
+      "conclusion": "行列式是非负实特征值的乘积，取复数实部保持行列式数值以及原比较方向。",
+      "definitions": "A 半正定故为 Hermitian，A²=AᴴA 半正定。两个绝对值的正实谱幂也均半正定。",
+      "dependencies": "目标使用 Mathlib 的复矩阵行列式和 Complex.re，语义对应依赖半正定矩阵的非负实谱。",
+      "hypotheses": "两个加和矩阵的半正定性从输入假设和谱函数推出，不要求两侧行列式为正。",
+      "nonvacuity": "取 A=B 为同阶单位矩阵时两侧和均为两倍的单位矩阵，行列式均为正实数。",
+      "quantifiers": "对每个合格矩阵对及正实指数，两侧和矩阵均为半正定，故实部比较在全量词范围内等价。",
+      "scope_and_credit": "原文第六页直接比较行列式。冻结稿写明实值性质，解释了 Lean 中两侧使用实部的依据。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "结论允许等号。A 和 B 可交换时两个矩阵乘积相同，所有允许指数均给出等号。",
+      "clause": "determinant-comparison-direction",
+      "conclusion": "原文含 AB 的行列式 ≥ 含 BA 的行列式。Lean 将含 BA 的实部写在 ≤ 左侧，与原式同向。",
+      "definitions": "两侧共同基项是 A 的矩阵平方，另一项分别是 AB 与 BA 的绝对值的正实谱幂。",
+      "dependencies": "行列式比较依赖有限复矩阵和 Mathlib 的实谱幂。目标直接陈述两个标量之间的序。",
+      "hypotheses": "从相同的 A、B 及 p 构造左右两侧。原文不额外要求 A 和 B 可交换或可逆。",
+      "nonvacuity": "A=B=0 或 A=B 为单位矩阵时满足假设且得等号，严格的逆向比较并非题意。",
+      "quantifiers": "不等式在每个正阶数、所有合格复矩阵对和每个正实指数下都被要求成立。",
+      "scope_and_credit": "Minghua Lin 第六页提出该未编号比较。猜想 4.3 的主序有自己的固定反例，仅对应另一题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "80114c975ba9c4a780570ea401532d0dae178e627734649a00d9278f2c618fd6",
+  "repository": "lean4human/L4H-20261209-174955-1C13-LinDeterminantComparisonAllPositiveExponents",
+  "reviewer_operation": "site-review-7hb6PkhUHRx1Rqncdr4ZlOge9KN4ZxNml5FO1oMJRzc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第一页定义矩阵绝对值，第五页末接续指数一的行列式比较，第六页把该比较推广为全部正实指数的提问。五项冻结 README 子串覆盖共同正阶数与半正定假设、Gram 矩阵的平方根、正实谱幂、行列式实值性以及比较方向。它们分别与同一冻结 Target.lean 的量词、运算和结论对应，中英发布字段与同版渲染记录也相符。式 (4.2) 的指数子族与猜想 4.2、4.3 的独立结论均已定位。",
+  "source_digest": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13",
+  "target_id": "proposition"
+}

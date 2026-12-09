@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, does the following inequality hold?",
+      "id": "matrix-and-exponent-quantifiers",
+      "lean_fragment": "∀ n : ℕ, 0 < n → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a complex square matrix $X$, write $X^*$ for its conjugate transpose and set $|X|=(X^*X)^{1/2}$, the unique positive semidefinite square root.",
+      "id": "matrix-absolute-value",
+      "lean_fragment": "CFC.sqrt (Xᴴ * X)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The power $|X|^p$ is defined by applying $t\\mapsto t^p$ to its nonnegative eigenvalues, including $0^p=0$ for $p>0$.",
+      "id": "positive-real-spectral-power",
+      "lean_fragment": "cfc (fun x : ℝ => x ^ p) (CFC.sqrt (Xᴴ * X))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two matrices in the determinant comparison are positive semidefinite, so their determinants are real and nonnegative.",
+      "id": "real-nonnegative-determinants",
+      "lean_fragment": "Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (B * A) p)) ≤\n        Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (A * B) p))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+|BA|^p\\right).\n$$",
+      "id": "determinant-comparison-direction",
+      "lean_fragment": "Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (B * A) p)) ≤\n        Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (A * B) p))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the comparison at every positive real exponent using spectral powers of the matrix absolute values and real parts of the two determinants.",
+      "credit": "Minghua Lin posed the unnumbered question on page 6. Audenaert’s Theorem 1.1 and Lin’s Theorem 1.2 give exponent one, and Lin’s Theorem 4.1 gives exponent two. The pinned archive attributes a subsequent written result to Ghabries, Abbas and Mourad, Corollary 3.1.",
+      "motivation": "Comparing matrix metrics in diffusion tensor imaging motivates studying the effect of reversing the product inside the matrix absolute value.",
+      "statement": "For every integer $n\\ge 1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, does the following inequality hold?\n\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+|BA|^p\\right).\n$$",
+      "title": "Lin’s determinant comparison for all positive real exponents"
+    },
+    "zh": {
+      "contribution": "冻结目标覆盖所有正阶复半正定矩阵对和正实指数，通过连续函数演算表达矩阵绝对值的谱幂，并比较两个非负实数行列式的实部。",
+      "credit": "Minghua Lin 在第四节第六页给出未编号提问。Audenaert 定理 1.1 与 Lin 定理 1.2 给出指数一，Lin 定理 4.1 给出指数二。固定档案将后续书面解答归于 Ghabries、Abbas 与 Mourad 的推论 3.1。",
+      "motivation": "扩散张量成像中对矩阵度量的比较启发了第六页的提问。Lin 考察交换矩阵绝对值内两个因子的次序后，行列式比较方向能否推广至任意正实指数。",
+      "statement": "对每个整数 $n\\ge 1$、任意一对 $n\\times n$ 复半正定矩阵 $A,B$，以及每个实数 $p>0$，下列不等式是否成立？\n\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+|BA|^p\\right).\n$$",
+      "title": "Lin 的行列式比较问题（任意正实指数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174955-1C13-LinDeterminantComparisonAllPositiveExponents",
+  "review_scope": {
+    "boundary_cases": "允许阶数一和奇异矩阵。零阶与零指数不在量词范围内，零谱值按正指数幂取零。",
+    "correspondence": {
+      "conclusion": "含 AB 的行列式大于或等于含 BA 的行列式。Lean 将含 BA 的一侧放在 ≤ 左侧，比较两个非负实值的实部。",
+      "correspondence": "冻结 README 的定义、矩阵与指数假设及公式分别对应 Target.lean 的 CFC.sqrt、cfc、Fin n、PosSemidef、正性条件和行列式实部比较。",
+      "definitions": "矩阵绝对值由 Gram 矩阵的唯一半正定平方根给出，绝对值的正实幂由非负谱上的标量幂函数给出。",
+      "hypotheses": "矩阵为同一正阶数的复半正定矩阵，指数为任意严格正实数，允许奇异输入。",
+      "reviewer": "site-review-7hb6PkhUHRx1Rqncdr4ZlOge9KN4ZxNml5FO1oMJRzc",
+      "scope": "未编号问题量化所有正实指数。式 (4.2) 是正偶数指数子族，猜想 4.2 和猜想 4.3 各有独立结论。",
+      "source_statement": "arXiv:1604.04141v1 第四节第六页以 “We may ask whether it is true” 引出的未编号正实指数行列式比较。"
+    },
+    "dependencies": "冻结目标依赖 Mathlib 的有限复矩阵、半正定性、实数幂、连续函数演算以及行列式与复数实部。",
+    "domains": "正自然数阶数、共同 Fin n 指标的两个复半正定矩阵和正实指数。函数演算的谱值为非负实数。",
+    "nonvacuity": "对每个正阶数都可以取两个零矩阵或两个单位矩阵，并选任意正指数。两类实例均满足半正定前提。",
+    "preparer": "site-publication-d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
+    "reviewer": "site-review-7hb6PkhUHRx1Rqncdr4ZlOge9KN4ZxNml5FO1oMJRzc",
+    "source_sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13",
+    "target_digest": "546c12be0177d63f104b35698ade39f9cf6d01678c1905f9745424c14f447bc8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Minghua Lin"
+    ],
+    "locator": "§4, printed and PDF p. 6, unnumbered “We may ask whether it is true” paragraph immediately before Conjecture 4.3.",
+    "path": "README.md",
+    "prior_credit": "Minghua Lin posed the all-exponent question. In the source, Audenaert’s Theorem 1.1 and Lin’s Theorem 1.2 give p = 1, and Lin’s Theorem 4.1 gives p = 2. The pinned TrureTuring source archive attributes the later full determinant comparison for Hermitian matrices and p ≥ 0 to Ghabries, Abbas and Mourad, Corollary 3.1. That reported range includes all positive semidefinite matrices and positive real exponents in this question.",
+    "revision": "d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
+    "sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13"
+  },
+  "source_digest": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13",
+  "sources": {
+    "README.md": {
+      "sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder MatrixOrder\n\nnoncomputable def LinDeterminantComparison.absPow {n : ℕ}\n    (X : Matrix (Fin n) (Fin n) ℂ) (p : ℝ) : Matrix (Fin n) (Fin n) ℂ :=\n  cfc (fun x : ℝ => x ^ p) (CFC.sqrt (Xᴴ * X))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n → ∀ A B : Matrix (Fin n) (Fin n) ℂ,\n    A.PosSemidef → B.PosSemidef → ∀ p : ℝ, 0 < p →\n      Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (B * A) p)) ≤\n        Complex.re (Matrix.det (A ^ 2 + LinDeterminantComparison.absPow (A * B) p))\n",
+    "state": "preparing",
+    "target_digest": "546c12be0177d63f104b35698ade39f9cf6d01678c1905f9745424c14f447bc8"
+  },
+  "target_id": "proposition"
+}
