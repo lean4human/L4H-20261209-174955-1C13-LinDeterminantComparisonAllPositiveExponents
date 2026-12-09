@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174955-1C13-LinDeterminantComparisonAllPositiveExponents",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 1$, every pair of complex $n\\times n$ positive semidefinite matrices $A,B$, and every real $p>0$, does the following inequality hold?\n\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+|BA|^p\\right).\n$$",
+          "title": "Lin’s determinant comparison for all positive real exponents",
+          "value": "The question asks whether reversing the order of the two factors inside the matrix absolute value gives the same direction of determinant comparison at every positive real exponent."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$、任意一对 $n\\times n$ 复半正定矩阵 $A,B$，以及每个实数 $p>0$，下列不等式是否成立？\n\n$$\n\\det\\!\\left(A^2+|AB|^p\\right)\\ge\\det\\!\\left(A^2+|BA|^p\\right).\n$$",
+          "title": "Lin 的行列式比较问题（任意正实指数）",
+          "value": "该问题考察交换矩阵绝对值内两个因子的乘积次序后，行列式比较的方向是否对每个正实指数都一致。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Minghua Lin"
+        ],
+        "locator": "§4, printed and PDF p. 6, unnumbered “We may ask whether it is true” paragraph immediately before Conjecture 4.3.",
+        "path": "README.md",
+        "prior_credit": "Minghua Lin posed the all-exponent question. In the source, Audenaert’s Theorem 1.1 and Lin’s Theorem 1.2 give p = 1, and Lin’s Theorem 4.1 gives p = 2. The pinned TrureTuring source archive attributes the later full determinant comparison for Hermitian matrices and p ≥ 0 to Ghabries, Abbas and Mourad, Corollary 3.1. That reported range includes all positive semidefinite matrices and positive real exponents in this question.",
+        "revision": "d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
+        "sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13"
+      },
+      "state": "preparing",
+      "target_digest": "546c12be0177d63f104b35698ade39f9cf6d01678c1905f9745424c14f447bc8"
+    }
+  }
 }
