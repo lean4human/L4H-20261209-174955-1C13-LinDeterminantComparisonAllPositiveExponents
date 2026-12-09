@@ -24,6 +24,30 @@
           "value": "该问题考察交换矩阵绝对值内两个因子的乘积次序后，行列式比较的方向是否对每个正实指数都一致。"
         }
       },
+      "review": {
+        "boundary_cases": "允许阶数一和奇异矩阵。零阶与零指数不在量词范围内，零谱值按正指数幂取零。",
+        "correspondence": {
+          "conclusion": "含 AB 的行列式大于或等于含 BA 的行列式。Lean 将含 BA 的一侧放在 ≤ 左侧，比较两个非负实值的实部。",
+          "correspondence": "冻结 README 的定义、矩阵与指数假设及公式分别对应 Target.lean 的 CFC.sqrt、cfc、Fin n、PosSemidef、正性条件和行列式实部比较。",
+          "definitions": "矩阵绝对值由 Gram 矩阵的唯一半正定平方根给出，绝对值的正实幂由非负谱上的标量幂函数给出。",
+          "hypotheses": "矩阵为同一正阶数的复半正定矩阵，指数为任意严格正实数，允许奇异输入。",
+          "reviewer": "site-review-7hb6PkhUHRx1Rqncdr4ZlOge9KN4ZxNml5FO1oMJRzc",
+          "scope": "未编号问题量化所有正实指数。式 (4.2) 是正偶数指数子族，猜想 4.2 和猜想 4.3 各有独立结论。",
+          "source_statement": "arXiv:1604.04141v1 第四节第六页以 “We may ask whether it is true” 引出的未编号正实指数行列式比较。"
+        },
+        "dependencies": "冻结目标依赖 Mathlib 的有限复矩阵、半正定性、实数幂、连续函数演算以及行列式与复数实部。",
+        "domains": "正自然数阶数、共同 Fin n 指标的两个复半正定矩阵和正实指数。函数演算的谱值为非负实数。",
+        "evidence": {
+          "audit_sha256": "eddacee4f4b16149b70f44003729d87a2a81e0f54317c8b1d86de283ab02936c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "80114c975ba9c4a780570ea401532d0dae178e627734649a00d9278f2c618fd6"
+        },
+        "nonvacuity": "对每个正阶数都可以取两个零矩阵或两个单位矩阵，并选任意正指数。两类实例均满足半正定前提。",
+        "preparer": "site-publication-d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
+        "reviewer": "site-review-7hb6PkhUHRx1Rqncdr4ZlOge9KN4ZxNml5FO1oMJRzc",
+        "source_sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13",
+        "target_digest": "546c12be0177d63f104b35698ade39f9cf6d01678c1905f9745424c14f447bc8"
+      },
       "source": {
         "authors": [
           "Minghua Lin"
@@ -34,7 +58,7 @@
         "revision": "d7a9e4fe50c1be7df9fcca1cff9bde46c91a331b",
         "sha256": "d5d07156154b60ad917faafe85963099b6550d8c2b5735323872750461457d13"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "546c12be0177d63f104b35698ade39f9cf6d01678c1905f9745424c14f447bc8"
     }
   }
